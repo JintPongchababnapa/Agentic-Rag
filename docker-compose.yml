@@ -1,0 +1,26 @@
+# Convenience wrappers so users don't type long `docker run` flags.
+#
+#   docker compose build
+#   docker compose run --rm rag "What is Lionel Messi's playing style?"   # CLI, one query
+#   docker compose run --rm rag                                           # CLI, all 4 samples
+#   docker compose up ui        # web UI -> open http://localhost:7860
+#
+# The .env file is loaded automatically (env_file) but never baked into the
+# image (see .dockerignore).
+services:
+  # Command-line interface.
+  rag:
+    build: .
+    image: agentic-rag
+    env_file:
+      - .env
+
+  # Web UI (Gradio). Same image, different entry point + a mapped port.
+  ui:
+    build: .
+    image: agentic-rag
+    env_file:
+      - .env
+    entrypoint: ["python", "-m", "src.app"]
+    ports:
+      - "7860:7860"

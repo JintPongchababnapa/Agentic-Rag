@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local model / hub caches, in case anything gets cached inside the repo.
+.cache/
+models_cache/
+huggingface_cache/
+
+# Local tool / editor session data (not part of the project).
+.qodo/
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+# Never bake secrets or local cruft into the image.
+.env
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+*.md
+.qodo/
+.claude/

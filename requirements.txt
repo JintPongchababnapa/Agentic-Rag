@@ -1,0 +1,7 @@
+openai-agents
+openai
+sentence-transformers
+numpy
+pydantic
+python-dotenv
+gradio
